@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carta de Corazones</title>
+    <link
+      rel="icon"
+      href="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Heart_coraz%C3%B3n.svg/250px-Heart_coraz%C3%B3n.svg.png"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>💖 Carta de Corazones 💖</h1>
+      <h2>Para la persona más especial en mi vida</h2>
+    </header>
+    <div class="sky">
+      <button id="openMsg">💖 Haz click 💖</button>
+
+      <div class="mensaje">
+        <h2>💌 Para ti 💌</h2>
+        <p>
+          Entre millones de líneas de código, tú eres la única que nunca quiero
+          depurar.<br /><br />
+          Eres mi variable constante en este universo, la función que siempre
+          quiero llamar.<br /><br />
+          Si el amor fuera un algoritmo, tú serías su solución más elegante.<br /><br />
+          Y aunque el mundo lance errores, contigo mi sistema siempre será
+          estable. ❤️
+        </p>
+        <h3>- Adri 💕</h3>
+      </div>
+    </div>
+
+    <script>
+      const sky = document.querySelector(".sky");
+      const btn = document.getElementById("openMsg");
+
+      // Al hacer click, muestra el mensaje
+      btn.addEventListener("click", () => {
+        sky.classList.add("open");
+      });
+
+      // Generar corazones flotantes
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.textContent = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 3 + Math.random() * 4 + "s";
+        document.body.appendChild(heart);
+
+        // Borrar corazones cuando terminan la animación
+        setTimeout(() => {
+          heart.remove();
+        }, 7000);
+      }
+
+      setInterval(createHeart, 400);
+    </script>
+  </body>
+</html>
